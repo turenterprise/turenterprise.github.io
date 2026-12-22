@@ -405,6 +405,20 @@ footer img{background:#fffdf8}
 header::before{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:10px}
 @media(max-width:600px){header::before{content:'Imported Beauty & Fine Foods';font-size:11px;letter-spacing:2px;line-height:26px}}
 .slide .k{letter-spacing:.3px}
+/* always the light ivory theme */
+:root,:root[data-theme=dark]{color-scheme:light}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .p{border-radius:14px}.p .img{margin:6px}.p .body{padding:4px 10px 10px}
+ .p h3{font-size:14.5px}.p .size{font-size:13px}
+ .add{font-size:13.5px;min-height:40px;padding:4px 6px;gap:4px}.add svg{width:16px;height:16px}
+ .askwa{font-size:13.5px;min-height:36px}
+ .slide .t{width:56%;left:6%}
+ .slide .h{font-size:clamp(18px,5.4vw,26px)}
+ .slide .ph{width:36%;right:5%}
+ .slide .ph img{width:100%;height:88%}
+ .slide .ph img:not(:nth-child(2)){display:none}
+}
 </style>
 
 <div id="cart" aria-hidden="true">
@@ -501,7 +515,7 @@ const BASE=[
 const bnNum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const money=(n,l)=>'৳ '+(l==='bn'?bnNum(Number(n).toLocaleString('en-IN')):Number(n).toLocaleString('en-IN'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const imgSrc=v=>{v=String(v||'');if(/^img\/[\w-]+\.(jpg|png)$/.test(v))return v;if(/^[\w-]+$/.test(v))return '/_blob/'+v;return '';};
+const imgSrc=v=>{v=String(v||'');if(/^[\w-]+\.(jpg|png)$/.test(v))return v;if(/^[\w-]+$/.test(v))return '/_blob/'+v;return '';};
 const BAGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 const WAP='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
 
